@@ -1,0 +1,27 @@
+{
+  "raw [0,255]": {
+    "val_acc_same_lr": 0.8628,
+    "best_lr": 1e-07,
+    "val_acc_best_lr": 0.9049
+  },
+  "scaled [0,1]": {
+    "val_acc_same_lr": 0.9042,
+    "best_lr": 0.01,
+    "val_acc_best_lr": 0.9042
+  },
+  "centered": {
+    "val_acc_same_lr": 0.681,
+    "best_lr": 1e-07,
+    "val_acc_best_lr": 0.8056
+  },
+  "centered+normed": {
+    "val_acc_same_lr": 0.8819,
+    "best_lr": 0.001,
+    "val_acc_best_lr": 0.9005
+  },
+  "centered+global std": {
+    "val_acc_same_lr": 0.8785,
+    "best_lr": 0.001,
+    "val_acc_best_lr": 0.9018
+  }
+}
