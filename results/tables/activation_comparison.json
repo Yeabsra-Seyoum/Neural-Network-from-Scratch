@@ -15,7 +15,7 @@
       "train_acc": 0.9446,
       "val_acc": 0.9364,
       "gap": 0.008199999999999985,
-      "time_per_epoch": 1.7530031559001145,
+      "time_per_epoch": 1.8174328998999727,
       "epochs_to_95%": null,
       "epochs_to_97%": null
     },
@@ -23,7 +23,7 @@
       "train_acc": 0.99796,
       "val_acc": 0.9711,
       "gap": 0.026859999999999995,
-      "time_per_epoch": 2.451222631300061,
+      "time_per_epoch": 3.7816678504999346,
       "epochs_to_95%": 3,
       "epochs_to_97%": 9
     },
@@ -31,7 +31,7 @@
       "train_acc": 0.9998,
       "val_acc": 0.9755,
       "gap": 0.02429999999999999,
-      "time_per_epoch": 1.8796787478000625,
+      "time_per_epoch": 1.782583616099987,
       "epochs_to_95%": 1,
       "epochs_to_97%": 4
     }

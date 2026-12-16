@@ -23,6 +23,7 @@ from experiments import linear_baseline
 from neuralnet.config import make_rng
 from neuralnet.data import load_splits
 from neuralnet.evaluation import accuracy, confusion_matrix, load_table, save_table, summarize_history
+from neuralnet.losses import softmax
 from neuralnet.models import MLP, linear_classifier
 from neuralnet.optimizers import SGD, Nesterov
 from neuralnet.plotting import plot_history, save_figure
@@ -64,13 +65,6 @@ def plot_misclassified(X_raw, y_true, y_pred, probs, n=16):
     return fig
 
 
-def softmax_confidence(model, X):
-    S = model.scores(X)
-    S = S - S.max(axis=1, keepdims=True)
-    P = np.exp(S) / np.exp(S).sum(axis=1, keepdims=True)
-    return P.max(axis=1)
-
-
 def summary_table(linear, final):
     """The guide's summary table, collected from the saved results of every task."""
     init = load_table("initialization_study")["training (deep ReLU net)"]
@@ -98,7 +92,7 @@ def print_summary(rows):
 
 
 def main():
-    X_train, X_val, X_test, y_train, y_val, y_test = load_splits()
+    X_train, X_val, X_test, y_train, y_val, y_test = load_splits()   # raw X_test is kept for the error plot
     mu, sigma = fit_preprocess(X_train)                          # statistics from train only
     X_tr, X_va, X_te = (apply_preprocess(X, mu, sigma) for X in (X_train, X_val, X_test))
 
@@ -131,7 +125,7 @@ def main():
     print(f"most common error: true {i} predicted as {j} ({off[i, j]} times)")
 
     save_figure(plot_confusion(M, f"Final model on the test set ({final['test_acc']:.2%})"), "final_confusion_matrix")
-    save_figure(plot_misclassified(X_test, y_test, y_pred, softmax_confidence(model, X_te)), "final_misclassified")
+    save_figure(plot_misclassified(X_test, y_test, y_pred, softmax(model.scores(X_te)).max(axis=1)), "final_misclassified")
 
     rows = summary_table(linear, final)
     print_summary(rows)

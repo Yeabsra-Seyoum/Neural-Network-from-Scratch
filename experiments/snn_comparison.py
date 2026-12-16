@@ -6,12 +6,12 @@ Everything is NumPy (neuralnet/snn.py); no snnTorch or PyTorch.
 12.1 Spike encoding: rate, latency and delta coding of one digit / one signal.
 12.2 The LIF neuron: membrane traces for several β, reset by subtraction vs to zero,
      and β = e^(-Δt/τ) (exact) vs 1 - Δt/τ (forward Euler).
+12.3 A feedforward SNN: a ReLU MLP trained with backprop is converted into a spiking network
+     (integrate-and-fire neurons, data-based weight normalization) and run for T time steps.
+     Accuracy approaches the ANN's as T grows; spikes stay sparse.
 12.4 Surrogate gradients: the step function's derivative is 0 almost everywhere;
      the fast-sigmoid surrogate 1 / (1 + k|U - U_thr|)² replaces it in the backward pass.
-Measured comparison: a ReLU MLP trained with backprop is converted into a spiking network
-(integrate-and-fire neurons, data-based weight normalization) and run for T time steps.
-Accuracy approaches the ANN's as T grows; spikes stay sparse. Validation data only: the test
-set was used once in task 11.
+Validation data only: the test set was used once in task 11.
 
 Run from the project root:  python -m experiments.snn_comparison
 (about 2 minutes)
@@ -150,8 +150,8 @@ def main():
     ann_acc = accuracy(model, X_eval, y_eval)
     print(f"ANN accuracy on {N_EVAL} validation images: {ann_acc:.4f}")
 
-    n_layers = len(ARCHITECTURE) - 1
-    snn = convert_to_snn(model.params, n_layers, X_tr[:10000])
+    n_layers = model.n_layers
+    snn = convert_to_snn(model, X_tr[:10000])
 
     results = {}
     for encoding in ["rate", "direct"]:

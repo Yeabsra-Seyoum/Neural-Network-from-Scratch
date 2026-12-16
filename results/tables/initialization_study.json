@@ -4,31 +4,31 @@
       "train_acc": 0.114,
       "val_acc": 0.1124,
       "gap": 0.0016000000000000042,
-      "time_per_epoch": 0.8721759863999978
+      "time_per_epoch": 0.8777577618000123
     },
     "small_random": {
       "train_acc": 0.114,
       "val_acc": 0.1124,
       "gap": 0.0016000000000000042,
-      "time_per_epoch": 0.7919603678003113
+      "time_per_epoch": 1.0732953188000465
     },
     "xavier": {
       "train_acc": 0.8998,
       "val_acc": 0.8648,
       "gap": 0.03500000000000003,
-      "time_per_epoch": 0.8370420899998863
+      "time_per_epoch": 1.1865716903999783
     },
     "he": {
       "train_acc": 0.9904,
       "val_acc": 0.9353,
       "gap": 0.05509999999999993,
-      "time_per_epoch": 0.9378779418000704
+      "time_per_epoch": 2.3243613467999693
     },
     "large": {
       "train_acc": 0.099,
       "val_acc": 0.0987,
       "gap": 0.0003000000000000086,
-      "time_per_epoch": 0.886958980199779
+      "time_per_epoch": 1.0727578324000206
     }
   },
   "activation statistics": {

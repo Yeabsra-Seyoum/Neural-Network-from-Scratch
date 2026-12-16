@@ -67,11 +67,14 @@ def plot_templates(W, title="Linear classifier templates (red = positive weight,
 
 
 def plot_curves(curves, xlabel, ylabel, title, smooth=0):
-    """Several runs on one figure, e.g. the loss of each optimizer. curves: {label: values}."""
+    """Several runs on one figure, e.g. the loss of each optimizer. curves: {label: values}.
+    With xlabel="epoch" the x axis counts epochs from 1."""
     fig, ax = plt.subplots(figsize=(6, 4))
     for label, values in curves.items():
         values = np.asarray(values)
-        ax.plot(moving_average(values, smooth) if smooth else values, label=label)
+        values = moving_average(values, smooth) if smooth else values
+        x = np.arange(1, len(values) + 1) if xlabel == "epoch" else np.arange(len(values))
+        ax.plot(x, values, label=label)
     ax.set(xlabel=xlabel, ylabel=ylabel, title=title)
     ax.legend()
     fig.tight_layout()
@@ -90,3 +93,10 @@ def plot_sweep(values, scores, xlabel, title, log=True):
     ax.set(xlabel=xlabel, ylabel="validation accuracy", title=title)
     fig.tight_layout()
     return fig
+
+
+def show_figures(*names, width=850):
+    """Display saved figures from results/figures (used by the notebook)."""
+    from IPython.display import Image, display
+    for name in names:
+        display(Image(filename=str(FIGURES_DIR / f"{name}.png"), width=width))

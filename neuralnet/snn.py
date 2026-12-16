@@ -1,7 +1,7 @@
 """Spiking neural network building blocks in NumPy, for the ANN vs SNN comparison (task 12).
 
 Nothing here is trained with spikes. The functions illustrate the ideas of the snnTorch tutorials
-(spike encoding, the LIF neuron, surrogate gradients) and convert a trained ReLU MLP into a spiking
+(spike encoding, the LIF neuron, a feedforward SNN, surrogate gradients) and convert a trained ReLU MLP into a spiking
 network, so the two can be compared on the same data.
 """
 import numpy as np
@@ -70,22 +70,15 @@ def fast_sigmoid_grad(u, threshold=1.0, k=25.0):
     return 1.0 / (1.0 + k * np.abs(u - threshold)) ** 2
 
 
-# ---------- ANN → SNN conversion ----------
+# ---------- 12.3 a feedforward SNN: ANN → SNN conversion ----------
 
-def relu_activations(params, n_layers, X):
-    """Output of every ReLU layer of a trained MLP (the quantities the spike rates must match)."""
-    outs, h = [], X
-    for i in range(1, n_layers):
-        h = np.maximum(0, h @ params[f"W{i}"] + params[f"b{i}"])
-        outs.append(h)
-    return outs
-
-
-def convert_to_snn(params, n_layers, X_norm, percentile=99.9):
+def convert_to_snn(model, X_norm, percentile=99.9):
     """Data-based weight normalization (Diehl et al. 2015): scale each hidden layer so that its
     large activations (the percentile over X_norm) correspond to a firing rate of about 1 spike per step.
-    The output layer is not normalized: it only integrates, its scores are read at the end."""
-    scales = [1.0] + [float(np.percentile(h, percentile)) for h in relu_activations(params, n_layers, X_norm)]
+    The output layer is not normalized: it only integrates, its scores are read at the end.
+    model: a trained ReLU MLP (neuralnet.models.MLP); its hidden_activations() give the ReLU outputs."""
+    params, n_layers = model.params, model.n_layers
+    scales = [1.0] + [float(np.percentile(h, percentile)) for h in model.hidden_activations(X_norm)]
     snn = {}
     for i in range(1, n_layers + 1):
         prev, cur = scales[i - 1], (scales[i] if i < n_layers else 1.0)

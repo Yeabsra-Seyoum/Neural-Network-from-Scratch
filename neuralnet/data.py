@@ -9,7 +9,7 @@ def load_mnist(path=DATA_PATH):
     if path.exists():
         data = np.load(path)
         return data["X"], data["y"]
-    from sklearn.datasets import fetch_openml      # dataset loaders are allowed by the brief
+    from sklearn.datasets import fetch_openml  
     mnist = fetch_openml("mnist_784", version=1, as_frame=False, parser="auto")
     X = mnist.data.astype(np.float32)
     y = mnist.target.astype(np.int64)
@@ -55,6 +55,15 @@ def load_splits(seed=SEED):
         stratify=y_train_full, shuffle=True, random_state=seed,
     )
     return X_train, X_val, X_test, y_train, y_val, y_test
+
+
+def load_preprocessed():
+    """load_splits() + preprocessing fitted on the training set only (centered, global std).
+    Returns X_tr, X_va, y_train, y_val; the test set is left out (only the final evaluation uses it)."""
+    from .preprocessing import apply_preprocess, fit_preprocess
+    X_train, X_val, _, y_train, y_val, _ = load_splits()
+    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
+    return apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma), y_train, y_val
 
 
 def class_counts(labels, n_classes=10):

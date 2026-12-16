@@ -15,12 +15,11 @@ Run from the project root:  python -m experiments.optimizer_comparison
 import numpy as np
 
 from neuralnet.config import make_rng
-from neuralnet.data import load_splits, subset
-from neuralnet.evaluation import print_table, save_table, summarize_history
+from neuralnet.data import load_preprocessed, subset
+from neuralnet.evaluation import epochs_to, print_table, save_table, summarize_history
 from neuralnet.models import MLP
 from neuralnet.optimizers import OPTIMIZERS
 from neuralnet.plotting import plot_curves, save_figure
-from neuralnet.preprocessing import apply_preprocess, fit_preprocess
 from neuralnet.training import train
 
 ARCHITECTURE = [784, 256, 128, 10]                               # ReLU + He (task 7)
@@ -57,15 +56,8 @@ def tune(X_sub, y_sub, X_va, y_val, initial):
     return grid, best
 
 
-def epochs_to(val_acc, target):
-    hits = np.flatnonzero(np.asarray(val_acc) >= target)
-    return int(hits[0]) + 1 if hits.size else None
-
-
 def main():
-    X_train, X_val, _, y_train, y_val, _ = load_splits()
-    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
-    X_tr, X_va = apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma)
+    X_tr, X_va, y_train, y_val = load_preprocessed()              # train-only statistics (neuralnet/data.py)
     initial = MLP(ARCHITECTURE, activation="relu", init="he", rng=make_rng()).params   # shared start
 
     print(f"Step 1: learning-rate grid, {N_GRID} images, {GRID_CONFIG['epochs']} epochs (val acc)")
@@ -94,12 +86,8 @@ def main():
                       f"Optimizers, each at its best learning rate (λ={LAM})", smooth=50)
     fig.axes[0].set_yscale("log")
     save_figure(fig, "optimizer_loss_curves")
-    fig = plot_curves(val_curves, "epoch", "validation accuracy", "Validation accuracy by optimizer")
-    ax = fig.axes[0]
-    for line in ax.get_lines():                                  # x axis in epochs 1..N
-        line.set_xdata(np.arange(1, len(line.get_ydata()) + 1))
-    ax.relim(); ax.autoscale_view()
-    save_figure(fig, "optimizer_val_accuracy")
+    save_figure(plot_curves(val_curves, "epoch", "validation accuracy", "Validation accuracy by optimizer"),
+                "optimizer_val_accuracy")
     save_table("optimizer_comparison", {"lr grid (val acc)": grid, "best lr": best, "final": results})
 
 

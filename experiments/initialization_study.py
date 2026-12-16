@@ -17,12 +17,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from neuralnet.config import make_rng
-from neuralnet.data import load_splits, subset
-from neuralnet.evaluation import save_table, summarize_history
+from neuralnet.data import load_preprocessed, subset
+from neuralnet.evaluation import print_table, save_table, summarize_history
 from neuralnet.models import MLP
 from neuralnet.optimizers import SGD
 from neuralnet.plotting import plot_curves, save_figure
-from neuralnet.preprocessing import apply_preprocess, fit_preprocess
 from neuralnet.training import train
 
 SCHEMES = ["zeros", "small_random", "xavier", "he", "large"]
@@ -77,9 +76,7 @@ def print_stats(stats, activation):
 
 def main():
     rng = make_rng()
-    X_train, X_val, _, y_train, y_val, _ = load_splits()
-    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
-    X_tr, X_va = apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma)
+    X_tr, X_va, y_train, y_val = load_preprocessed()              # train-only statistics (neuralnet/data.py)
 
     # (1) one forward pass through the deep net, for ReLU and Tanh
     X_batch = X_tr[rng.choice(len(X_tr), BATCH, replace=False)]
@@ -102,20 +99,15 @@ def main():
         val_curves[scheme] = history["val_acc"]
         results[scheme] = summarize_history(history)
 
-    print(f"\n{'scheme':14s}{'train_acc':>12s}{'val_acc':>12s}")
-    for scheme, r in results.items():
-        print(f"{scheme:14s}{r['train_acc']:12.4f}{r['val_acc']:12.4f}")
+    print()
+    print_table(results, ["train_acc", "val_acc"])
 
     fig = plot_curves(losses, "iteration", "training loss",
                       f"Deep ReLU net ({DEPTH}×{WIDTH}), SGD lr={LR}, by initialization", smooth=20)
     fig.axes[0].set_ylim(0, 3)                                   # chance level is ln 10 ≈ 2.3
     save_figure(fig, "init_loss_curves")
-    fig = plot_curves(val_curves, "epoch", "validation accuracy", "Validation accuracy by initialization")
-    ax = fig.axes[0]
-    for line in ax.get_lines():                                  # x axis in epochs 1..N
-        line.set_xdata(np.arange(1, len(line.get_ydata()) + 1))
-    ax.relim(); ax.autoscale_view()
-    save_figure(fig, "init_val_accuracy")
+    save_figure(plot_curves(val_curves, "epoch", "validation accuracy", "Validation accuracy by initialization"),
+                "init_val_accuracy")
     save_table("initialization_study", {"training (deep ReLU net)": results,
                                         "activation statistics": diagnostics})
 

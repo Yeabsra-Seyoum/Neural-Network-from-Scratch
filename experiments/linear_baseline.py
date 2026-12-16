@@ -6,12 +6,11 @@ trained with mini-batch SGD. Every later model is compared to its validation acc
 Run from the project root:  python -m experiments.linear_baseline
 """
 from neuralnet.config import make_rng
-from neuralnet.data import load_splits
+from neuralnet.data import load_preprocessed
 from neuralnet.evaluation import save_table, summarize_history
 from neuralnet.models import linear_classifier
 from neuralnet.optimizers import SGD
 from neuralnet.plotting import plot_history, plot_templates, save_figure
-from neuralnet.preprocessing import apply_preprocess, fit_preprocess
 from neuralnet.training import train
 
 CONFIG = {"epochs": 10, "batch_size": 128}
@@ -21,9 +20,7 @@ LAM = 1e-4
 
 def main():
     rng = make_rng()
-    X_train, X_val, _, y_train, y_val, _ = load_splits()
-    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
-    X_tr, X_va = apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma)
+    X_tr, X_va, y_train, y_val = load_preprocessed()              # train-only statistics (neuralnet/data.py)
 
     model = linear_classifier(lam=LAM, rng=rng)
     print("parameters:", model.num_params())                     # 784·10 + 10 = 7,850

@@ -29,6 +29,12 @@ def summarize_history(history):
     }
 
 
+def epochs_to(val_acc, target):
+    """First epoch at which validation accuracy reaches the target, or None."""
+    hits = np.flatnonzero(np.asarray(val_acc) >= target)
+    return int(hits[0]) + 1 if hits.size else None
+
+
 def save_table(name, rows):
     """Save results to results/tables/<name>.json, so the final summary can collect them."""
     TABLES_DIR.mkdir(parents=True, exist_ok=True)

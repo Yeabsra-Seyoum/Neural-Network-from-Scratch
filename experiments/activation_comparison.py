@@ -11,15 +11,12 @@ and its outputs are all positive (not zero-centered), so the weight updates of o
 Run from the project root:  python -m experiments.activation_comparison
 (about 2 minutes: three full-data runs of 10 epochs)
 """
-import numpy as np
-
 from neuralnet.config import make_rng
-from neuralnet.data import load_splits
-from neuralnet.evaluation import print_table, save_table, summarize_history
+from neuralnet.data import load_preprocessed
+from neuralnet.evaluation import epochs_to, print_table, save_table, summarize_history
 from neuralnet.models import MLP
 from neuralnet.optimizers import SGD
 from neuralnet.plotting import plot_curves, save_figure
-from neuralnet.preprocessing import apply_preprocess, fit_preprocess
 from neuralnet.training import train
 
 ARCHITECTURE = [784, 256, 128, 10]
@@ -44,17 +41,9 @@ def describe_architecture(model):
             "hidden_neurons": hidden, "neurons_with_output": total}
 
 
-def epochs_to(val_acc, target):
-    """First epoch at which validation accuracy reaches the target, or None."""
-    hits = np.flatnonzero(np.asarray(val_acc) >= target)
-    return int(hits[0]) + 1 if hits.size else None
-
-
 def main():
     rng = make_rng()
-    X_train, X_val, _, y_train, y_val, _ = load_splits()
-    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
-    X_tr, X_va = apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma)
+    X_tr, X_va, y_train, y_val = load_preprocessed()              # train-only statistics (neuralnet/data.py)
 
     architecture = describe_architecture(MLP(ARCHITECTURE, rng=rng))
 
@@ -76,13 +65,8 @@ def main():
     title = f"{' → '.join(map(str, ARCHITECTURE))}, SGD lr={LR}"
     save_figure(plot_curves(losses, "iteration", "training loss", f"Training loss by activation\n{title}",
                             smooth=50), "activation_loss_curves")
-    fig = plot_curves(val_curves, "epoch", "validation accuracy",
-                      f"Validation accuracy by activation\n{title}")
-    ax = fig.axes[0]
-    for line in ax.get_lines():                                  # x axis in epochs 1..N
-        line.set_xdata(np.arange(1, len(line.get_ydata()) + 1))
-    ax.relim(); ax.autoscale_view()
-    save_figure(fig, "activation_val_accuracy")
+    save_figure(plot_curves(val_curves, "epoch", "validation accuracy",
+                            f"Validation accuracy by activation\n{title}"), "activation_val_accuracy")
     save_table("activation_comparison", {"architecture": architecture, "runs": results})
 
 

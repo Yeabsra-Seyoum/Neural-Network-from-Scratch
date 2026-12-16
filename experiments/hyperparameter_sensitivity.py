@@ -15,12 +15,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from neuralnet.config import make_rng
-from neuralnet.data import load_splits, subset
+from neuralnet.data import load_preprocessed, subset
 from neuralnet.evaluation import save_table, summarize_history
 from neuralnet.models import MLP
 from neuralnet.optimizers import Nesterov
 from neuralnet.plotting import plot_history, plot_sweep, save_figure
-from neuralnet.preprocessing import apply_preprocess, fit_preprocess
 from neuralnet.training import train
 
 BASE = {"lr": 0.05, "lam": 1e-4, "batch_size": 128, "hidden": [256, 128]}
@@ -75,9 +74,7 @@ def plot_batch_size(values, results):
 
 
 def main():
-    X_train, X_val, _, y_train, y_val, _ = load_splits()
-    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
-    X_tr, X_va = apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma)
+    X_tr, X_va, y_train, y_val = load_preprocessed()              # train-only statistics (neuralnet/data.py)
     X_sub, y_sub = subset(X_tr, y_train, N_SUB, make_rng())
 
     print(f"Base configuration: {BASE}, Nesterov, {N_SUB} images, {EPOCHS} epochs")

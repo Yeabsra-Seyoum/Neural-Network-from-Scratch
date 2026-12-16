@@ -15,12 +15,11 @@ Run from the project root:  python -m experiments.loss_regularization
 import numpy as np
 
 from neuralnet.config import make_rng
-from neuralnet.data import load_splits, subset
+from neuralnet.data import load_preprocessed, subset
 from neuralnet.evaluation import print_table, save_table, summarize_history
 from neuralnet.models import MLP
 from neuralnet.optimizers import SGD
 from neuralnet.plotting import plot_curves, plot_sweep, save_figure
-from neuralnet.preprocessing import apply_preprocess, fit_preprocess
 from neuralnet.training import train
 
 ARCHITECTURE = [784, 256, 128, 10]                               # ReLU + He, chosen in task 7
@@ -34,15 +33,6 @@ N_SWEEP = 10000                                                  # λ sweep: sma
 SWEEP_CONFIG = {"epochs": 20, "batch_size": 128, "verbose": False}   # so overfitting shows clearly
 
 
-def epoch_axis(fig):
-    """plot_curves draws against 0..N-1; relabel the lines as epochs 1..N."""
-    ax = fig.axes[0]
-    for line in ax.get_lines():
-        line.set_xdata(np.arange(1, len(line.get_ydata()) + 1))
-    ax.relim(); ax.autoscale_view()
-    return fig
-
-
 def compare_losses(X_tr, y_train, X_va, y_val):
     results, val_curves = {}, {}
     for loss in ["softmax", "svm"]:
@@ -54,9 +44,8 @@ def compare_losses(X_tr, y_train, X_va, y_val):
         val_curves[loss] = history["val_acc"]
     print()
     print_table(results, ["train_acc", "val_acc", "gap", "time_per_epoch"])
-    save_figure(epoch_axis(plot_curves(val_curves, "epoch", "validation accuracy",
-                                       f"Softmax cross-entropy vs SVM hinge (λ={LOSS_LAM})")),
-                "loss_comparison")
+    save_figure(plot_curves(val_curves, "epoch", "validation accuracy",
+                            f"Softmax cross-entropy vs SVM hinge (λ={LOSS_LAM})"), "loss_comparison")
     return results
 
 
@@ -91,9 +80,7 @@ def sweep_lambda(X_sub, y_sub, X_va, y_val):
 
 
 def main():
-    X_train, X_val, _, y_train, y_val, _ = load_splits()
-    mu, sigma = fit_preprocess(X_train)                          # statistics from train only
-    X_tr, X_va = apply_preprocess(X_train, mu, sigma), apply_preprocess(X_val, mu, sigma)
+    X_tr, X_va, y_train, y_val = load_preprocessed()              # train-only statistics (neuralnet/data.py)
 
     losses = compare_losses(X_tr, y_train, X_va, y_val)
 
