@@ -1,0 +1,39 @@
+{
+  "architecture": {
+    "layer_sizes": [
+      784,
+      256,
+      128,
+      10
+    ],
+    "parameters": 235146,
+    "hidden_neurons": 384,
+    "neurons_with_output": 394
+  },
+  "runs": {
+    "sigmoid (xavier)": {
+      "train_acc": 0.9446,
+      "val_acc": 0.9364,
+      "gap": 0.008199999999999985,
+      "time_per_epoch": 4.030021285599969,
+      "epochs_to_95%": null,
+      "epochs_to_97%": null
+    },
+    "tanh (xavier)": {
+      "train_acc": 0.99796,
+      "val_acc": 0.9711,
+      "gap": 0.026859999999999995,
+      "time_per_epoch": 2.3352314236000438,
+      "epochs_to_95%": 3,
+      "epochs_to_97%": 9
+    },
+    "relu (he)": {
+      "train_acc": 0.9998,
+      "val_acc": 0.9755,
+      "gap": 0.02429999999999999,
+      "time_per_epoch": 1.6633286269000565,
+      "epochs_to_95%": 1,
+      "epochs_to_97%": 4
+    }
+  }
+}
