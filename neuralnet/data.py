@@ -71,6 +71,6 @@ def class_counts(labels, n_classes=10):
 
 
 def subset(X, y, n, rng):
-    """A random subset of n samples, for quick sweeps (the guide suggests 10k images)."""
+    """A random subset of n samples, for quick sweeps."""
     idx = rng.choice(len(X), n, replace=False)
     return X[idx], y[idx]
