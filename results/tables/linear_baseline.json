@@ -1,0 +1,8 @@
+{
+  "Linear softmax (baseline)": {
+    "train_acc": 0.92954,
+    "val_acc": 0.9169,
+    "gap": 0.012639999999999985,
+    "time_per_epoch": 0.30263001389994315
+  }
+}
