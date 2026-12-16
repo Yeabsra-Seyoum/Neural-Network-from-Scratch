@@ -1,0 +1,286 @@
+{
+  "config": {
+    "architecture": [
+      784,
+      512,
+      256,
+      10
+    ],
+    "lam": 0.0001,
+    "lr": 0.05,
+    "epochs": 25,
+    "batch_size": 128,
+    "lr_decay": 0.5,
+    "decay_every": 8
+  },
+  "linear baseline": {
+    "train_acc": 0.92954,
+    "val_acc": 0.9169,
+    "gap": 0.012639999999999985,
+    "time_per_epoch": 0.22288036670006478,
+    "test_acc": 0.9212
+  },
+  "final model": {
+    "train_acc": 1.0,
+    "val_acc": 0.9821,
+    "gap": 0.017900000000000027,
+    "time_per_epoch": 4.298870138279963,
+    "test_acc": 0.9841,
+    "parameters": 535818
+  },
+  "confusion matrix": [
+    [
+      974,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1125,
+      2,
+      1,
+      0,
+      2,
+      2,
+      1,
+      2,
+      0
+    ],
+    [
+      4,
+      0,
+      1015,
+      1,
+      1,
+      0,
+      1,
+      5,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      995,
+      0,
+      3,
+      0,
+      3,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      2,
+      0,
+      965,
+      0,
+      2,
+      1,
+      2,
+      9
+    ],
+    [
+      2,
+      0,
+      0,
+      7,
+      1,
+      872,
+      4,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      0,
+      1,
+      4,
+      2,
+      944,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      4,
+      6,
+      1,
+      0,
+      0,
+      0,
+      1010,
+      1,
+      5
+    ],
+    [
+      2,
+      0,
+      2,
+      4,
+      2,
+      2,
+      3,
+      4,
+      951,
+      4
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      7,
+      1,
+      1,
+      2,
+      0,
+      990
+    ]
+  ],
+  "per-class test accuracy": [
+    0.9938775510204082,
+    0.9911894273127754,
+    0.9835271317829457,
+    0.9851485148514851,
+    0.9826883910386965,
+    0.9775784753363229,
+    0.9853862212943633,
+    0.9824902723735408,
+    0.9763860369609856,
+    0.981169474727453
+  ],
+  "summary": {
+    "Linear softmax (baseline)": {
+      "train_acc": 0.92954,
+      "val_acc": 0.9169,
+      "gap": 0.012639999999999985,
+      "time_per_epoch": 0.22288036670006478,
+      "test_acc": 0.9212,
+      "notes": "784 \u2192 10, full data"
+    },
+    "MLP, init = zeros": {
+      "train_acc": 0.114,
+      "val_acc": 0.1124,
+      "gap": 0.0016000000000000042,
+      "time_per_epoch": 1.122299977199964,
+      "test_acc": null,
+      "notes": "6\u00d7256 ReLU, 10k images, 5 epochs; fails, symmetry never broken"
+    },
+    "MLP, init = small_random": {
+      "train_acc": 0.114,
+      "val_acc": 0.1124,
+      "gap": 0.0016000000000000042,
+      "time_per_epoch": 1.821539968200068,
+      "test_acc": null,
+      "notes": "6\u00d7256 ReLU, 10k images, 5 epochs; vanishes in deep net"
+    },
+    "MLP, init = he": {
+      "train_acc": 0.9904,
+      "val_acc": 0.9353,
+      "gap": 0.05509999999999993,
+      "time_per_epoch": 2.629406877800011,
+      "test_acc": null,
+      "notes": "6\u00d7256 ReLU, 10k images, 5 epochs"
+    },
+    "MLP, sigmoid (xavier)": {
+      "train_acc": 0.9446,
+      "val_acc": 0.9364,
+      "gap": 0.008199999999999985,
+      "time_per_epoch": 4.030021285599969,
+      "epochs_to_95%": null,
+      "epochs_to_97%": null,
+      "test_acc": null,
+      "notes": "784-256-128-10, SGD, full data"
+    },
+    "MLP, tanh (xavier)": {
+      "train_acc": 0.99796,
+      "val_acc": 0.9711,
+      "gap": 0.026859999999999995,
+      "time_per_epoch": 2.3352314236000438,
+      "epochs_to_95%": 3,
+      "epochs_to_97%": 9,
+      "test_acc": null,
+      "notes": "784-256-128-10, SGD, full data"
+    },
+    "MLP, relu (he)": {
+      "train_acc": 0.9998,
+      "val_acc": 0.9755,
+      "gap": 0.02429999999999999,
+      "time_per_epoch": 1.6633286269000565,
+      "epochs_to_95%": 1,
+      "epochs_to_97%": 4,
+      "test_acc": null,
+      "notes": "784-256-128-10, SGD, full data"
+    },
+    "MLP, sgd (lr=0.3)": {
+      "train_acc": 0.99998,
+      "val_acc": 0.9802,
+      "gap": 0.01978000000000002,
+      "time_per_epoch": 1.9597685764998913,
+      "lr": 0.3,
+      "loss_after_1_epoch": 0.24817479192219732,
+      "val_acc_epoch_1": 0.958,
+      "epochs_to_97%": 2,
+      "test_acc": null,
+      "notes": "same seed and batch order"
+    },
+    "MLP, momentum (lr=0.05)": {
+      "train_acc": 0.99968,
+      "val_acc": 0.9799,
+      "gap": 0.01978000000000002,
+      "time_per_epoch": 2.453691139699913,
+      "lr": 0.05,
+      "loss_after_1_epoch": 0.25401942382383225,
+      "val_acc_epoch_1": 0.9571,
+      "epochs_to_97%": 3,
+      "test_acc": null,
+      "notes": "same seed and batch order"
+    },
+    "MLP, nesterov (lr=0.05)": {
+      "train_acc": 1.0,
+      "val_acc": 0.9815,
+      "gap": 0.01849999999999996,
+      "time_per_epoch": 2.383480300500014,
+      "lr": 0.05,
+      "loss_after_1_epoch": 0.24000027663338824,
+      "val_acc_epoch_1": 0.9598,
+      "epochs_to_97%": 3,
+      "test_acc": null,
+      "notes": "same seed and batch order"
+    },
+    "MLP, adam (lr=0.001)": {
+      "train_acc": 0.9983,
+      "val_acc": 0.9761,
+      "gap": 0.022199999999999998,
+      "time_per_epoch": 5.868503343000066,
+      "lr": 0.001,
+      "loss_after_1_epoch": 0.25232118459613734,
+      "val_acc_epoch_1": 0.96,
+      "epochs_to_97%": 3,
+      "test_acc": null,
+      "notes": "same seed and batch order"
+    },
+    "Final model": {
+      "train_acc": 1.0,
+      "val_acc": 0.9821,
+      "gap": 0.017900000000000027,
+      "time_per_epoch": 4.298870138279963,
+      "test_acc": 0.9841,
+      "parameters": 535818,
+      "notes": "784-512-256-10, test used once"
+    }
+  }
+}
