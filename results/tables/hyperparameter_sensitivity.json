@@ -1,0 +1,228 @@
+{
+  "base": {
+    "lr": 0.05,
+    "lam": 0.0001,
+    "batch_size": 128,
+    "hidden": [
+      256,
+      128
+    ]
+  },
+  "sweeps": {
+    "lr": [
+      {
+        "train_acc": 0.7851,
+        "val_acc": 0.7694,
+        "gap": 0.015700000000000047,
+        "time_per_epoch": 0.6462767840000652,
+        "lr": 0.0001,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.9411,
+        "val_acc": 0.9154,
+        "gap": 0.025700000000000056,
+        "time_per_epoch": 0.4506937561999621,
+        "lr": 0.001,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.9997,
+        "val_acc": 0.9506,
+        "gap": 0.04910000000000003,
+        "time_per_epoch": 0.5370856952999474,
+        "lr": 0.01,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.9958,
+        "val_acc": 0.9528,
+        "gap": 0.04300000000000004,
+        "time_per_epoch": 0.5238207087999399,
+        "lr": 0.1,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.1021,
+        "val_acc": 0.1022,
+        "gap": -0.00010000000000000286,
+        "time_per_epoch": 0.6294927892999113,
+        "lr": 1.0,
+        "params": 235146,
+        "diverged": false
+      }
+    ],
+    "lam": [
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9606,
+        "gap": 0.03939999999999999,
+        "time_per_epoch": 0.45814053930002957,
+        "lam": 0.0,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9604,
+        "gap": 0.03959999999999997,
+        "time_per_epoch": 0.4302856260999306,
+        "lam": 1e-05,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9593,
+        "gap": 0.04069999999999996,
+        "time_per_epoch": 0.42212470999998003,
+        "lam": 0.0001,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9591,
+        "gap": 0.04090000000000005,
+        "time_per_epoch": 0.4026986453000518,
+        "lam": 0.001,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.9866,
+        "val_acc": 0.9511,
+        "gap": 0.03550000000000009,
+        "time_per_epoch": 0.40299355520000973,
+        "lam": 0.01,
+        "params": 235146,
+        "diverged": false
+      }
+    ],
+    "batch_size": [
+      {
+        "train_acc": 0.1109,
+        "val_acc": 0.1124,
+        "gap": -0.0015000000000000013,
+        "time_per_epoch": 2.751985142399917,
+        "batch_size": 16,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.25,
+        "val_acc": 0.2526,
+        "gap": -0.002599999999999991,
+        "time_per_epoch": 1.622677029400029,
+        "batch_size": 32,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 0.9971,
+        "val_acc": 0.955,
+        "gap": 0.042100000000000026,
+        "time_per_epoch": 0.7592790067999431,
+        "batch_size": 64,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9593,
+        "gap": 0.04069999999999996,
+        "time_per_epoch": 0.47243971759999115,
+        "batch_size": 128,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9555,
+        "gap": 0.044499999999999984,
+        "time_per_epoch": 0.32994658439993146,
+        "batch_size": 256,
+        "params": 235146,
+        "diverged": false
+      }
+    ],
+    "width": [
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9536,
+        "gap": 0.0464,
+        "time_per_epoch": 0.3156334432001131,
+        "width": 64,
+        "params": 52650,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9581,
+        "gap": 0.04190000000000005,
+        "time_per_epoch": 0.22251698989989563,
+        "width": 128,
+        "params": 109386,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9593,
+        "gap": 0.04069999999999996,
+        "time_per_epoch": 0.4558739225999943,
+        "width": 256,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9629,
+        "gap": 0.03710000000000002,
+        "time_per_epoch": 1.0724565809999604,
+        "width": 512,
+        "params": 535818,
+        "diverged": false
+      }
+    ],
+    "depth": [
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.959,
+        "gap": 0.041000000000000036,
+        "time_per_epoch": 0.6123869674000162,
+        "depth": 1,
+        "params": 203530,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9593,
+        "gap": 0.04069999999999996,
+        "time_per_epoch": 0.47557969149997914,
+        "depth": 2,
+        "params": 235146,
+        "diverged": false
+      },
+      {
+        "train_acc": 1.0,
+        "val_acc": 0.9603,
+        "gap": 0.03969999999999996,
+        "time_per_epoch": 0.8673411885999485,
+        "depth": 3,
+        "params": 242762,
+        "diverged": false
+      }
+    ]
+  },
+  "best": {
+    "lr": 0.1,
+    "lam": 0.0,
+    "batch_size": 128,
+    "width": 512,
+    "depth": 3
+  }
+}

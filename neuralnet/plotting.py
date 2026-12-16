@@ -83,7 +83,10 @@ def plot_sweep(values, scores, xlabel, title, log=True):
     fig, ax = plt.subplots(figsize=(5, 3.5))
     ax.plot(values, scores, marker="o")
     if log:
-        ax.set_xscale("symlog" if 0 in values else "log", linthresh=min(v for v in values if v > 0))
+        if 0 in values:
+            ax.set_xscale("symlog", linthresh=min(v for v in values if v > 0))
+        else:
+            ax.set_xscale("log")
     ax.set(xlabel=xlabel, ylabel="validation accuracy", title=title)
     fig.tight_layout()
     return fig
