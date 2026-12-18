@@ -8,7 +8,7 @@ from .evaluation import accuracy
 DEFAULT_CONFIG = {
     "epochs": 10,
     "batch_size": 128,
-    "lr_decay": 1.0,        # multiply the learning rate by this ...
+    "lr_decay": 1.0,        # multiply the learning rate by this ..
     "decay_every": 1,       # ... every this many epochs
     "verbose": True,
 }

@@ -1,4 +1,4 @@
-"""NumPy version of sklearn's SGDClassifier, used in the preprocessing comparison."""
+"""NumPy version of sklearn's SGDClassifier, used in the preprocessing comparison"""
 import numpy as np
 
 

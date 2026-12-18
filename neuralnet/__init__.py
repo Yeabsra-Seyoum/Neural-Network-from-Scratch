@@ -1,4 +1,4 @@
-"""Neural network from scratch in NumPy, for MNIST.
+"""Neural network from scratch in NumPy, for MNIST
 
 Modules:
     config          seed, paths

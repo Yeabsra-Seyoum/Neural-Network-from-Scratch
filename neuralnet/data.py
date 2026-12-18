@@ -1,4 +1,4 @@
-"""Loading MNIST and splitting it into train / validation / test."""
+"""Loading MNIST and splitting it into train / validation / test"""
 import numpy as np
 
 from .config import DATA_PATH, SEED

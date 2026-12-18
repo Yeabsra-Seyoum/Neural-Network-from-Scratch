@@ -1,4 +1,4 @@
-"""Plots shared by the experiments. Every figure is saved to results/figures/."""
+"""Plots shared by the experiments. Every figure is saved to results/figures/"""
 import matplotlib
 
 matplotlib.use("Agg")                                            # scripts save figures, no window

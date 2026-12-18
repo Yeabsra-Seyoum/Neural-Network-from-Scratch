@@ -1,7 +1,7 @@
 """3 - Linear classifier baseline.
 
 Softmax classifier S = XW + b (W: 784×10, 7,850 parameters) on centered + global std inputs,
-trained with mini-batch SGD. Every later model is compared to its validation accuracy (~92%).
+trained with mini-batch SGD. Every later model is compared to its validation accuracy (~92%)
 
 Run from the project root:  python -m experiments.linear_baseline
 """

@@ -43,7 +43,7 @@ def run(name, lr, config, X, y, X_va, y_val, initial):
         return train(model, OPTIMIZERS[name](lr=lr), config, X, y, X_va, y_val, make_rng())
 
 
-def tune(X_sub, y_sub, X_va, y_val, initial):
+def tune(X_sub, y_sub, X_va, y_val, initial): # Learning rate 
     grid, best = {}, {}
     for name, rates in LR_GRID.items():
         grid[name] = {}

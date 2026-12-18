@@ -120,7 +120,7 @@ def main():
     print("\nconfusion matrix (rows: true, columns: predicted)\n", M)
     per_class = M.diagonal() / M.sum(axis=1)
     print("per-class test accuracy:", " ".join(f"{k}:{a:.1%}" for k, a in enumerate(per_class)))
-    off = M.copy(); np.fill_diagonal(off, 0)
+    off = M.copy(); np.fill_diagonal(off, 0)  # off-diagonal elements only - misclassified images
     i, j = np.unravel_index(off.argmax(), off.shape)
     print(f"most common error: true {i} predicted as {j} ({off[i, j]} times)")
 

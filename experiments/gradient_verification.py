@@ -1,4 +1,4 @@
-"""5 - Numerical gradient check (the gate before any big experiment).
+"""5 - Numerical gradient check (the gate before any big experiment)
 
 Compares the analytic gradients from backpropagation with centered-difference gradients on a tiny
 float64 network (15 → 10 → 3, 5 samples, λ > 0), for every activation and both losses.

@@ -1,4 +1,4 @@
-"""Spiking neural network building blocks in NumPy, for the ANN vs SNN comparison (task 12).
+"""Spiking neural network building blocks in NumPy, for the ANN vs SNN comparison (task 12)
 
 Nothing here is trained with spikes. The functions illustrate the ideas of the snnTorch tutorials
 (spike encoding, the LIF neuron, a feedforward SNN, surrogate gradients) and convert a trained ReLU MLP into a spiking

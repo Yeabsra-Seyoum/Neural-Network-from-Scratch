@@ -1,4 +1,4 @@
-"""Optimizers. Each has update(params, grads), which changes params in place, and keeps its own state."""
+"""Optimizers. Each has update(params, grads), which changes params in place, and keeps its own state"""
 import numpy as np
 
 

@@ -8,7 +8,7 @@ Expected: zeros stays near chance (~10-11%), small random vanishes in deep nets,
 
 Why: Var(z) = n_in · Var(w) · Var(x). Keeping it constant across layers needs Var(w) = 1/n_in (Xavier),
 or 2/n_in for ReLU (He), because ReLU zeroes half the signal. Smaller scales make the signal vanish,
-larger ones make it explode (ReLU) or saturate (Tanh).
+larger ones make it explode (ReLU) or saturate (Tanh)
 
 Run from the project root:  python -m experiments.initialization_study
 (about 1 minute: training runs on a 10k-image subset)

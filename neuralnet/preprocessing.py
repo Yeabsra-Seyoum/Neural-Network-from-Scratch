@@ -1,4 +1,4 @@
-"""Input preprocessing. All statistics come from the training set only."""
+"""Input preprocessing. All statistics come from the training set only"""
 import numpy as np
 
 

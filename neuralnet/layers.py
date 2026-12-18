@@ -1,4 +1,4 @@
-"""Layer building blocks. Each forward returns (output, cache); each backward takes (dout, cache)."""
+"""Layer building blocks. Each forward returns (output, cache); each backward takes (dout, cache)"""
 import numpy as np
 
 

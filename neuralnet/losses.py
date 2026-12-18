@@ -13,7 +13,7 @@ def softmax_cross_entropy(S, y):
     P = softmax(S)
     loss = -np.log(P[np.arange(N), y] + 1e-12).mean()
     dS = P.copy()
-    dS[np.arange(N), y] -= 1                        # dL/dS = P - one_hot(y)
+    dS[np.arange(N), y] -= 1                        # dL/dS = P - one_hot(y)  and Wnew = Wold - lr * dL/dS
     return loss, dS / N
 
 
@@ -24,7 +24,7 @@ def svm_hinge(S, y, margin=1.0):
     margins[np.arange(N), y] = 0
     loss = margins.sum() / N
     dS = (margins > 0).astype(S.dtype)
-    dS[np.arange(N), y] = -dS.sum(axis=1)           # minus the count of positive margins
+    dS[np.arange(N), y] = -dS.sum(axis=1)           # minus the count of positive margins for the correct class
     return loss, dS / N
 
 

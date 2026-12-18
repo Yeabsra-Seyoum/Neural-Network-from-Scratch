@@ -7,7 +7,7 @@ and plot val acc against λ on a log axis (plotting.plot_sweep).
 Why cross-entropy: it gives calibrated probabilities and never stops pushing toward the correct
 class, while the hinge loss is 0 (no gradient) once every margin is satisfied.
 Expected for λ: 0 overfits (largest gap), a moderate λ gives the best validation accuracy,
-a large λ underfits (both accuracies drop).
+a large λ underfits (both accuracies drop)
 
 Run from the project root:  python -m experiments.loss_regularization
 (about 1.5 minutes: two full-data runs, then the λ sweep on a 10k subset)

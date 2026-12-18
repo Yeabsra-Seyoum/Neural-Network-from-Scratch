@@ -1,7 +1,7 @@
 """2 - Data preprocessing.
 
 Trains the same model on five versions of the input: raw [0, 255], scaled to [0, 1],
-centered only, centered + per-pixel std, and centered + one global std.
+centered only, centered + per-pixel std, and centered + one global std
 First with one learning rate for all, then with a learning rate that suits each input scale.
 
 Finding so far: each input scale has its own best learning rate, and eta0=0.01 happens to suit

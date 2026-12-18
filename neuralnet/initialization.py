@@ -1,4 +1,4 @@
-"""Weight initialization schemes. Each returns a (n_in, n_out) matrix; biases always start at 0."""
+"""Weight initialization schemes. Each returns a (n_in, n_out) matrix; biases always start at 0"""
 import numpy as np
 
 

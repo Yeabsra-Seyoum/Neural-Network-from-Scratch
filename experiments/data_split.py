@@ -1,7 +1,7 @@
 """1 - Load and split MNIST.
 
 Loads the data, prints a summary, splits it into 50k train / 10k validation / 10k test,
-and runs the two sanity checks: a 4×4 grid of digits and the class counts per split.
+and runs the two sanity checks: a 4×4 grid of digits and the class counts per split
 
 Run from the project root:  python -m experiments.data_split
 """

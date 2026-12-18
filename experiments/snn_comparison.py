@@ -123,7 +123,7 @@ def synaptic_ops(rates, input_rate, T):
     The ANN instead does n_in·n_out multiply-accumulates per layer, once."""
     sizes = ARCHITECTURE
     in_rates = [input_rate] + rates
-    sops = T * sum(r * n_in * n_out for r, n_in, n_out in zip(in_rates, sizes[:-1], sizes[1:]))
+    sops = T * sum(r * n_in * n_out for r, n_in, n_out in zip(in_rates, sizes[:-1], sizes[1:]))  # SNN operations, firing rates
     macs = sum(n_in * n_out for n_in, n_out in zip(sizes[:-1], sizes[1:]))
     return float(sops), int(macs)
 

@@ -1,4 +1,4 @@
-"""Numerical gradient check with centered differences."""
+"""Numerical gradient check with centered differences"""
 import numpy as np
 
 

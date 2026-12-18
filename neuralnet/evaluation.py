@@ -1,4 +1,4 @@
-"""Evaluation: accuracy, confusion matrix and result tables."""
+"""Evaluation: accuracy, confusion matrix and result tables"""
 import json
 
 import numpy as np

@@ -1,4 +1,4 @@
-"""Project-wide settings: seed, paths and the shared random generator."""
+"""Project-wide settings: seed, paths and the shared random generator"""
 from pathlib import Path
 
 import numpy as np

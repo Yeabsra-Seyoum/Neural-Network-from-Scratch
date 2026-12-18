@@ -1,4 +1,4 @@
-"""Models: a fully connected network built as a chain of layers.
+"""Models: a fully connected network built as a chain of layers
 
 forward()  is the score function S = f(X; params),
 backward() is backpropagation (the chain rule in reverse order),
@@ -22,7 +22,7 @@ class MLP:
         self.loss_fn = LOSSES[loss]
         self.lam = lam
         self.params = {}
-        for i, (n_in, n_out) in enumerate(zip(layer_sizes[:-1], layer_sizes[1:]), start=1):
+        for i, (n_in, n_out) in enumerate(zip(layer_sizes[:-1], layer_sizes[1:]), start=1):  # Pair consecutive layer
             self.params[f"W{i}"] = INITIALIZERS[init](n_in, n_out, rng).astype(dtype)
             self.params[f"b{i}"] = np.zeros(n_out, dtype=dtype)
 
@@ -54,11 +54,11 @@ class MLP:
         grads = self.backward(dS, caches)
         reg_loss, reg_grads = l2_penalty(self.params, self.lam)
         for k, g in reg_grads.items():
-            grads[k] += g
+            grads[k] += g     # add the L2 gradient to the data gradient
         return data_loss + reg_loss, grads
 
     def scores(self, X):
-        return self.forward(X)[0]
+        return self.forward(X)[0]  # forward return final score and cache, [0] choose the score
 
     def predict(self, X):
         return self.scores(X).argmax(axis=1)
